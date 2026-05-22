@@ -21,11 +21,29 @@ Do not call `scripts/applescripts` directly.
 
 Run commands from `scripts/commands`:
 
+- `scripts/commands/application/*`
+- `scripts/commands/disk/*`
 - `scripts/commands/file/*`
 - `scripts/commands/folder/*`
+- `scripts/commands/item/*`
+- `scripts/commands/trash/*`
+- `scripts/commands/volume/*`
 - `scripts/commands/window/*`
 
 ## Commands
+
+### Application
+
+```bash
+scripts/commands/application/insertion-location.sh
+scripts/commands/application/selection.sh
+```
+
+### Disk
+
+```bash
+scripts/commands/disk/info.sh
+```
 
 ### File
 
@@ -45,6 +63,28 @@ scripts/commands/folder/create.sh
 scripts/commands/folder/list.sh
 ```
 
+### Item
+
+```bash
+scripts/commands/item/comment.sh
+scripts/commands/item/info.sh
+scripts/commands/item/label.sh
+scripts/commands/item/list.sh
+scripts/commands/item/url.sh
+```
+
+### Trash
+
+```bash
+scripts/commands/trash/empty.sh
+```
+
+### Volume
+
+```bash
+scripts/commands/volume/list.sh
+```
+
 ### Window
 
 ```bash
@@ -52,6 +92,32 @@ scripts/commands/window/clean-up.sh
 scripts/commands/window/list.sh
 scripts/commands/window/new.sh
 ```
+
+## JSON Contract
+
+Item object:
+
+- `name` (string)
+
+File object:
+
+- `name` (string)
+- `size` (integer, bytes)
+- `kind` (string)
+- `creation_date` (string, ISO 8601)
+- `modification_date` (string, ISO 8601)
+
+Folder object:
+
+- `name` (string)
+
+Volume object:
+
+- `name` (string)
+
+Scalar envelopes:
+
+- `success/failure`: `{"success": true/false, "error": "..."}`
 
 ## Safety Boundaries
 
