@@ -32,11 +32,25 @@ scripts/commands/<entity>/<action>.sh [args...]
 
 ## Backend Map
 
+- `scripts/commands/application/*` → AppleScript in `scripts/applescripts/application/*`
+- `scripts/commands/disk/*` → AppleScript in `scripts/applescripts/disk/*`
 - `scripts/commands/file/*` → AppleScript in `scripts/applescripts/file/*`
 - `scripts/commands/folder/*` → AppleScript in `scripts/applescripts/folder/*`
+- `scripts/commands/item/*` → AppleScript in `scripts/applescripts/item/*`
+- `scripts/commands/trash/*` → AppleScript in `scripts/applescripts/trash/*`
+- `scripts/commands/volume/*` → AppleScript in `scripts/applescripts/volume/*`
 - `scripts/commands/window/*` → AppleScript in `scripts/applescripts/window/*`
 
 ## Command Surface
+
+Application:
+
+- `scripts/commands/application/insertion-location.sh`
+- `scripts/commands/application/selection.sh`
+
+Disk:
+
+- `scripts/commands/disk/info.sh`
 
 File:
 
@@ -51,6 +65,22 @@ Folder:
 
 - `scripts/commands/folder/create.sh`
 - `scripts/commands/folder/list.sh`
+
+Item:
+
+- `scripts/commands/item/comment.sh`
+- `scripts/commands/item/info.sh`
+- `scripts/commands/item/label.sh`
+- `scripts/commands/item/list.sh`
+- `scripts/commands/item/url.sh`
+
+Trash:
+
+- `scripts/commands/trash/empty.sh`
+
+Volume:
+
+- `scripts/commands/volume/list.sh`
 
 Window:
 
