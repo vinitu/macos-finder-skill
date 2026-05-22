@@ -1,12 +1,24 @@
-.PHONY: dictionary-finder compile check test test-dictionary test-smoke
+.PHONY: dictionary dictionary-finder dictionary-standard compile check test test-dictionary test-smoke
+
+dictionary:
+	@printf '### Finder.app\n'
+	@sdef /System/Library/CoreServices/Finder.app
+	@printf '\n### CocoaStandard.sdef\n'
+	@cat /System/Library/ScriptingDefinitions/CocoaStandard.sdef
 
 dictionary-finder:
 	@sdef /System/Library/CoreServices/Finder.app
 
+dictionary-standard:
+	@cat /System/Library/ScriptingDefinitions/CocoaStandard.sdef
+
 compile:
 	@set -euo pipefail; \
-	find scripts -name '*.applescript' -print | while IFS= read -r file; do \
-		osacompile -o /tmp/$$(echo "$$file" | tr '/' '_' | sed 's/\.applescript$$/.scpt/') "$$file"; \
+	find scripts/applescripts -name '*.applescript' -print | while IFS= read -r file; do \
+		osacompile -o /tmp/$$(echo "$$file" | tr '/' '_' | sed 's/\.applescript$$/.scpt/') "$$file" || exit 1; \
+	done; \
+	find scripts/tests scripts/commands -name '*.sh' -print | while IFS= read -r file; do \
+		bash -n "$$file" || exit 1; \
 	done
 
 check:
@@ -16,7 +28,7 @@ check:
 test: test-dictionary test-smoke
 
 test-dictionary:
-	@bash tests/dictionary_contract.sh
+	@bash scripts/tests/dictionary_contract.sh
 
 test-smoke:
-	@bash tests/smoke_finder.sh
+	@bash scripts/tests/smoke_finder.sh
