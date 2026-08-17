@@ -2,6 +2,9 @@
 
 This repo stores a skill for macOS Finder integration on macOS.
 
+Installed global skill directory: `~/.agents/skills/macos-finder`.
+`skills check` and `skills update` may refer to this skill by upstream package name `macos-finder` from `vinitu/macos-finder-skill`.
+
 ## Public interface and internal backend
 
 - `scripts/commands/` is the only public command surface. Run commands from the repo root with paths like `scripts/commands/<entity>/<action>.sh`.
@@ -13,6 +16,12 @@ This repo stores a skill for macOS Finder integration on macOS.
 - Document AppleScript commands for controlling Finder accurately.
 - Prefer runnable examples over long prose.
 - Treat file operations as real user data — never move, delete, or modify files without explicit user approval.
+
+## Source of truth
+
+- `make dictionary-finder` / `make dictionary-standard`
+- Live checks with `osascript`
+- Raw dictionary commands live only in this file and in the `Makefile`.
 
 ## Repo Layout
 
@@ -41,8 +50,24 @@ After making changes:
 - run `make compile` to compile all AppleScript files (syntax check);
 - update `SKILL.md` when command coverage changes.
 
+## Pitfalls / Env limits
+
+- Finder automation requires **Automation** permission (System Settings → Privacy & Security → Automation) for the controlling terminal.
+- Accessing certain protected directories (Desktop, Documents, Downloads, iCloud Drive, external volumes) may require **Full Disk Access** for the terminal app.
+- TCC (Transparency, Consent, and Control) prompts may block automation silently; document any TCC or app-state blocks clearly.
+- Finder AppleScript date values use the system locale format, not ISO 8601; the shell layer passes them through as strings.
+
+## Safety rules
+
+- Treat all file operations as real user data. Never delete, move, copy, rename, or empty Trash without explicit user approval.
+- Destructive commands (`file/delete`, `file/move`, `file/copy`, `file/rename`, `trash/empty`) require `--force`; without it they return a JSON error and exit non-zero.
+- Use the `CodexTest_` prefix for any test files or folders created during development or smoke tests, and always clean them up afterwards.
+- Internal AppleScript files are not public API; only `scripts/commands` is public.
+- Read commands (list, info, url, selection, insertion-location, volume/list, window/list) are safe by default.
+
 ## Editing Rules
 
 - Keep docs in simple English.
 - Do not claim support for a feature unless it is verified with `osascript`.
 - Treat file operations as real user data; never move, delete, or modify files without explicit user approval.
+- Keep `SKILL.md` and `README.md` about the public `scripts/commands` interface, not internal backends.
